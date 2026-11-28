@@ -1,0 +1,65 @@
+  PASS - dlt 02_dlt_pipeline.py exit 0
+  PASS - dlt 04_reviews_pipeline.py exit 0
+  PASS - dbt build exit 0 (כל הבדיקות עוברות; אזהרת relationships של לקוחות יתומים מותרת)
+  PASS - raw.orders = 600
+  PASS - dlt כתב 600 הזמנות בטעינה הראשונה
+  PASS - stg_orders = 600
+  PASS - fct_orders = 549
+  PASS - 402 הזמנות paid
+  PASS - הכנסה paid = 97,210.10 ש״ח
+  PASS - raw.customers = 128 ו-raw.products = 8 (replace)
+  PASS - ספירות SQL = 310/304/298/289
+  PASS - ספירות Python עצמאי = ספירות SQL
+  PASS - stg_reviews = 289 שורות
+  PASS - מזהי הביקורות שנשארו ב-stg_reviews = הקבוצה שחושבה ב-Python
+  PASS - 8 מוצרים עם product_id ייחודי
+  PASS - review_count, avg_rating ו-negative_reviews שווים לחישוב Python עצמאי
+  PASS - sum(mart revenue) = sum(fct_orders paid amount)
+  PASS - sum(mart paid_orders) = מספר הזמנות paid ב-fct_orders
+  PASS - join ישיר לפי מוצר מנפח את ההכנסה
+  PASS - ההכנסה המנופחת = סכום (הכנסת מוצר x מספר ביקורות המוצר)
+  PASS - join ישיר לפי order_id מאבד הזמנות ללא ביקורת (פחות מ-402)
+  PASS - dbt build נכשל כשה-mart מחבר הזמנות לביקורות ישירות
+  PASS - הבדיקה assert_mart_revenue_matches_fct_orders נכשלת על ה-mart השגוי
+  PASS - הבדיקה assert_mart_revenue_per_product_matches_fct_orders נכשלת על ה-mart השגוי
+  PASS - dbt build אחרי שחזור ה-mart (exit 0)
+  PASS - check_exercise שלבים 1-3 עוברים (exit 0)
+  PASS - ריצה חוזרת 1: dlt ו-dbt הסתיימו בהצלחה
+  PASS - ריצה חוזרת 1: dlt כתב 0 הזמנות (הסמן updated_at לא מחזיר שורות שנטענו)
+  PASS - ריצה חוזרת 1: כל הספירות זהות לטעינה הראשונה
+  PASS - ריצה חוזרת 1: תוכן raw.orders ו-mart_product_reviews זהה
+  PASS - ריצה חוזרת 2: dlt ו-dbt הסתיימו בהצלחה
+  PASS - ריצה חוזרת 2: dlt כתב 0 הזמנות (הסמן updated_at לא מחזיר שורות שנטענו)
+  PASS - ריצה חוזרת 2: כל הספירות זהות לטעינה הראשונה
+  PASS - ריצה חוזרת 2: תוכן raw.orders ו-mart_product_reviews זהה
+  PASS - order_id ייחודי ב-raw.orders אחרי כל הריצות
+  PASS - הסמן החדש מאוחר מכל updated_at במקור
+  PASS - dlt exit 0
+  PASS - dbt build exit 0
+  PASS - dlt כתב בדיוק 2 שורות (עדכון + הוספה)
+  PASS - raw.orders = 601
+  PASS - אין order_id כפול
+  PASS - הזמנה 1003 עודכנה בשורה אחת: amount = 1000.00
+  PASS - שאר ההזמנות לא השתנו
+  PASS - fct_orders = 550
+  PASS - הזמנות paid = 403
+  PASS - הכנסת paid = 98401.10
+  PASS - הכנסה לפי מוצר ב-mart זזה בדיוק בדלתא הצפויה, ו-paid_orders של מוצר 5 עלה ב-1
+  PASS - sum(mart revenue) = sum(fct_orders paid) אחרי השינוי
+  PASS - dlt reviews exit 0
+  PASS - dbt build exit 0
+  PASS - raw.reviews = 309 (replace: הביקורת שהוסרה נעלמה מהיעד)
+  PASS - אין עוד שורה של review_id 1 ב-raw.reviews
+  PASS - stg_reviews = 288 ומזהים = חישוב Python
+  PASS - review_count של מוצר 7 ירד ב-1
+  PASS - dlt reviews exit 0
+  PASS - dbt build exit 0
+  PASS - raw.reviews = 266
+  PASS - stg_reviews = חישוב Python
+  PASS - מוצר 8: review_count = 0
+  PASS - מוצר 8: avg_rating = NULL (לא 0)
+  PASS - מוצר 8: negative_reviews = 0
+  PASS - מוצר 8: paid_orders והכנסה ללא שינוי
+  PASS - ה-mart עדיין מכיל 8 מוצרים ייחודיים
+[PASS] etl/etl_load_clean
+[PASS] etl/etl_modified_input

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shopil-assistant"
+version = "1.0.0"
+description = "ShopIL business assistant: batch ETL + streaming + actor/critic chat"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  # ETL stack - versions pinned as in the course (duckdb 1.5.x hit an optimizer assertion in the review tests)
+  "dlt[duckdb]==1.32.0",
+  "duckdb==1.4.4",
+  "dbt-core==1.12.6",
+  "dbt-duckdb==1.11.1",
+  # chat stack
+  "gradio>=6,<7",
+  "openai>=2,<3",
+  "pydantic>=2.13,<3",
+  "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+  "playwright>=1.50",   # only for screenshots of the running chat (uses the installed Chrome)
+]
+
+[project.scripts]
+shopil-chat = "shopil.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shopil", "src/streaming_lab"]

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.work/
+# generated artifacts that are rebuilt by the README commands
+etl/warehouse.duckdb*
+etl/.dlt/pipelines/
+etl/dbt_project/target/
+etl/dbt_project/logs/
+runs/

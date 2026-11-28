@@ -1,0 +1,203 @@
+{
+  "title": "B3 - גודל, זמן וסיום של קבוצות",
+  "input": "הזמנות סינתטיות בתוך חלון אחד של 60 שניות (כדי שלא ייסגר חלון עסקי בזמן הריצה), בסדר המקור; מסד חדש לכל תרחיש",
+  "settings": {
+    "window_seconds": 60,
+    "grace_seconds": 10,
+    "out_of_order_seconds": 0,
+    "alert_threshold": 3,
+    "queue_maxsize": 8,
+    "tolerance_s": 0.04
+  },
+  "results": {
+    "max_size: batch_sizes / flush_counts": "[4, 4, 4] / {'max_size': 3, 'max_wait': 0, 'final_drain': 0}",
+    "max_wait: batch_sizes / flush_counts": "[1, 1, 1, 1] / {'max_size': 0, 'max_wait': 4, 'final_drain': 0}",
+    "max_wait: collection_wait_s per batch": [
+      0.153021,
+      0.156187,
+      0.153707,
+      0.154234
+    ],
+    "final_drain: batch_sizes / flush_counts": "[3] / {'max_size': 0, 'max_wait': 0, 'final_drain': 1}",
+    "final_drain: elapsed_s": 0.058863,
+    "final_drain: open windows after the run / emitted": "1 / 0"
+  },
+  "checks": [
+    {
+      "check": "max_size: sum(batch_sizes) 12 == consumed 12 == events 12",
+      "pass": true
+    },
+    {
+      "check": "max_size: checkpoint == 11 (every event committed)",
+      "pass": true
+    },
+    {
+      "check": "max_size: every batch released by the size limit before the timer",
+      "pass": true
+    },
+    {
+      "check": "max_wait: sum(batch_sizes) 4 == consumed 4 == events 4",
+      "pass": true
+    },
+    {
+      "check": "max_wait: checkpoint == 3 (every event committed)",
+      "pass": true
+    },
+    {
+      "check": "max_wait: all flushes are max_wait",
+      "pass": true
+    },
+    {
+      "check": "max_wait: every batch partial (size < max_batch_size)",
+      "pass": true
+    },
+    {
+      "check": "max_wait: collection_wait ~ max_wait_s (>= max_wait_s - tol)",
+      "pass": true
+    },
+    {
+      "check": "max_wait: collection_wait clearly below the arrival gap",
+      "pass": true
+    },
+    {
+      "check": "max_wait: batch flushed before the next event arrived",
+      "pass": true
+    },
+    {
+      "check": "final_drain: sum(batch_sizes) 3 == consumed 3 == events 3",
+      "pass": true
+    },
+    {
+      "check": "final_drain: checkpoint == 2 (every event committed)",
+      "pass": true
+    },
+    {
+      "check": "final_drain: single batch released as final_drain",
+      "pass": true
+    },
+    {
+      "check": "final_drain: partial batch (size < max_batch_size)",
+      "pass": true
+    },
+    {
+      "check": "final_drain: released without waiting for the timer (collection_wait < max_wait_s / 4)",
+      "pass": true
+    },
+    {
+      "check": "final_drain: run ended long before max_wait_s",
+      "pass": true
+    },
+    {
+      "check": "final_drain: no business window closed by final_drain",
+      "pass": true
+    },
+    {
+      "check": "final_drain: finalize_demo then closes it as demo_end_of_input, watermark unchanged",
+      "pass": true
+    },
+    {
+      "check": "stability repeat 1/5: 11 timing invariants hold (waits [0.088, 0.09, 0.092])",
+      "pass": true
+    },
+    {
+      "check": "stability repeat 2/5: 11 timing invariants hold (waits [0.085, 0.091, 0.094])",
+      "pass": true
+    },
+    {
+      "check": "stability repeat 3/5: 11 timing invariants hold (waits [0.093, 0.092, 0.094])",
+      "pass": true
+    },
+    {
+      "check": "stability repeat 4/5: 11 timing invariants hold (waits [0.082, 0.093, 0.091])",
+      "pass": true
+    },
+    {
+      "check": "stability repeat 5/5: 11 timing invariants hold (waits [0.087, 0.092, 0.081])",
+      "pass": true
+    }
+  ],
+  "tables": {
+    "תרחיש max_size (12 אירועים, interval 5ms, max_batch_size=4, max_wait_s=2.0)": [
+      {
+        "index": 1,
+        "size": 4,
+        "flush_reason": "max_size",
+        "collection_wait_s": 0.038786,
+        "processing_s": 0.003783,
+        "first_offset": 0,
+        "last_offset": 3
+      },
+      {
+        "index": 2,
+        "size": 4,
+        "flush_reason": "max_size",
+        "collection_wait_s": 0.048409,
+        "processing_s": 0.00468,
+        "first_offset": 4,
+        "last_offset": 7
+      },
+      {
+        "index": 3,
+        "size": 4,
+        "flush_reason": "max_size",
+        "collection_wait_s": 0.047199,
+        "processing_s": 0.008858,
+        "first_offset": 8,
+        "last_offset": 11
+      }
+    ],
+    "תרחיש max_wait (4 אירועים, פער הגעה 0.6s, max_batch_size=10, max_wait_s=0.15)": [
+      {
+        "index": 1,
+        "size": 1,
+        "flush_reason": "max_wait",
+        "collection_wait_s": 0.153021,
+        "processing_s": 0.003049,
+        "first_offset": 0,
+        "last_offset": 0
+      },
+      {
+        "index": 2,
+        "size": 1,
+        "flush_reason": "max_wait",
+        "collection_wait_s": 0.156187,
+        "processing_s": 0.001241,
+        "first_offset": 1,
+        "last_offset": 1
+      },
+      {
+        "index": 3,
+        "size": 1,
+        "flush_reason": "max_wait",
+        "collection_wait_s": 0.153707,
+        "processing_s": 0.001607,
+        "first_offset": 2,
+        "last_offset": 2
+      },
+      {
+        "index": 4,
+        "size": 1,
+        "flush_reason": "max_wait",
+        "collection_wait_s": 0.154234,
+        "processing_s": 0.001474,
+        "first_offset": 3,
+        "last_offset": 3
+      }
+    ],
+    "תרחיש final_drain (3 אירועים, max_batch_size=10, max_wait_s=5.0)": [
+      {
+        "index": 1,
+        "size": 3,
+        "flush_reason": "final_drain",
+        "collection_wait_s": 0.055031,
+        "processing_s": 0.00343,
+        "first_offset": 0,
+        "last_offset": 2
+      }
+    ]
+  },
+  "notes": [
+    "הבדיקות מבוססות על שמורים (invariants) עם סבולת של 40ms ולא על גדלי קבוצה מדויקים בתרחיש הזמן; ב-max_wait הפער בין הגעות גדול פי 4 מ-max_wait_s, ובדיקת 'נשלח לפני האירוע הבא' משתמשת בזמני ההגעה שנמדדו בפועל."
+  ],
+  "passed": true
+}

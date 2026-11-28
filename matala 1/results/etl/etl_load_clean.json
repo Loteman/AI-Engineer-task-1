@@ -1,0 +1,366 @@
+{
+  "title": "טעינה וניקוי",
+  "input": "נתוני הקורס המקוריים (etl/data/raw: customers, orders, products, reviews.json) בעותק זמני של etl/",
+  "settings": {
+    "dlt": "02_dlt_pipeline.py --offline + 04_reviews_pipeline.py",
+    "dbt": "dbt build",
+    "orders": "merge, primary_key=order_id, cursor=updated_at",
+    "reviews": "replace",
+    "warehouse": "עותק זמני - etl/warehouse.duckdb לא נפתח"
+  },
+  "results": {
+    "dlt orders rows written (fresh)": 600,
+    "dbt build summary (fresh)": "Done. PASS=34 WARN=1 ERROR=0 SKIP=0",
+    "review_ids retained": 289,
+    "review_ids removed": [
+      8,
+      26,
+      87,
+      134,
+      135,
+      206,
+      220,
+      223,
+      233,
+      254,
+      270
+    ],
+    "sum(mart revenue)": "97210.10",
+    "sum(fct_orders paid amount)": "97210.10",
+    "check_exercise 1 2 3": "14/14 בדיקות עברו"
+  },
+  "checks": [
+    {
+      "check": "dlt 02_dlt_pipeline.py exit 0",
+      "pass": true
+    },
+    {
+      "check": "dlt 04_reviews_pipeline.py exit 0",
+      "pass": true
+    },
+    {
+      "check": "dbt build exit 0 (כל הבדיקות עוברות; אזהרת relationships של לקוחות יתומים מותרת)",
+      "pass": true
+    },
+    {
+      "check": "raw.orders = 600",
+      "pass": true
+    },
+    {
+      "check": "dlt כתב 600 הזמנות בטעינה הראשונה",
+      "pass": true
+    },
+    {
+      "check": "stg_orders = 600",
+      "pass": true
+    },
+    {
+      "check": "fct_orders = 549",
+      "pass": true
+    },
+    {
+      "check": "402 הזמנות paid",
+      "pass": true
+    },
+    {
+      "check": "הכנסה paid = 97,210.10 ש״ח",
+      "pass": true
+    },
+    {
+      "check": "raw.customers = 128 ו-raw.products = 8 (replace)",
+      "pass": true
+    },
+    {
+      "check": "ספירות SQL = 310/304/298/289",
+      "pass": true
+    },
+    {
+      "check": "ספירות Python עצמאי = ספירות SQL",
+      "pass": true
+    },
+    {
+      "check": "stg_reviews = 289 שורות",
+      "pass": true
+    },
+    {
+      "check": "מזהי הביקורות שנשארו ב-stg_reviews = הקבוצה שחושבה ב-Python",
+      "pass": true
+    },
+    {
+      "check": "8 מוצרים עם product_id ייחודי",
+      "pass": true
+    },
+    {
+      "check": "review_count, avg_rating ו-negative_reviews שווים לחישוב Python עצמאי",
+      "pass": true
+    },
+    {
+      "check": "sum(mart revenue) = sum(fct_orders paid amount)",
+      "pass": true
+    },
+    {
+      "check": "sum(mart paid_orders) = מספר הזמנות paid ב-fct_orders",
+      "pass": true
+    },
+    {
+      "check": "join ישיר לפי מוצר מנפח את ההכנסה",
+      "pass": true
+    },
+    {
+      "check": "ההכנסה המנופחת = סכום (הכנסת מוצר x מספר ביקורות המוצר)",
+      "pass": true
+    },
+    {
+      "check": "join ישיר לפי order_id מאבד הזמנות ללא ביקורת (פחות מ-402)",
+      "pass": true
+    },
+    {
+      "check": "dbt build נכשל כשה-mart מחבר הזמנות לביקורות ישירות",
+      "pass": true
+    },
+    {
+      "check": "הבדיקה assert_mart_revenue_matches_fct_orders נכשלת על ה-mart השגוי",
+      "pass": true
+    },
+    {
+      "check": "הבדיקה assert_mart_revenue_per_product_matches_fct_orders נכשלת על ה-mart השגוי",
+      "pass": true
+    },
+    {
+      "check": "dbt build אחרי שחזור ה-mart (exit 0)",
+      "pass": true
+    },
+    {
+      "check": "check_exercise שלבים 1-3 עוברים (exit 0)",
+      "pass": true
+    },
+    {
+      "check": "ריצה חוזרת 1: dlt ו-dbt הסתיימו בהצלחה",
+      "pass": true
+    },
+    {
+      "check": "ריצה חוזרת 1: dlt כתב 0 הזמנות (הסמן updated_at לא מחזיר שורות שנטענו)",
+      "pass": true
+    },
+    {
+      "check": "ריצה חוזרת 1: כל הספירות זהות לטעינה הראשונה",
+      "pass": true
+    },
+    {
+      "check": "ריצה חוזרת 1: תוכן raw.orders ו-mart_product_reviews זהה",
+      "pass": true
+    },
+    {
+      "check": "ריצה חוזרת 2: dlt ו-dbt הסתיימו בהצלחה",
+      "pass": true
+    },
+    {
+      "check": "ריצה חוזרת 2: dlt כתב 0 הזמנות (הסמן updated_at לא מחזיר שורות שנטענו)",
+      "pass": true
+    },
+    {
+      "check": "ריצה חוזרת 2: כל הספירות זהות לטעינה הראשונה",
+      "pass": true
+    },
+    {
+      "check": "ריצה חוזרת 2: תוכן raw.orders ו-mart_product_reviews זהה",
+      "pass": true
+    },
+    {
+      "check": "order_id ייחודי ב-raw.orders אחרי כל הריצות",
+      "pass": true
+    }
+  ],
+  "tables": {
+    "ספירות לפי שכבה מול ערכי הייחוס": [
+      {
+        "שכבה": "raw.orders",
+        "ערך ייחוס": 600,
+        "בפועל": 600
+      },
+      {
+        "שכבה": "staging.stg_orders",
+        "ערך ייחוס": 600,
+        "בפועל": 600
+      },
+      {
+        "שכבה": "marts.fct_orders",
+        "ערך ייחוס": 549,
+        "בפועל": 549
+      },
+      {
+        "שכבה": "הזמנות paid",
+        "ערך ייחוס": 402,
+        "בפועל": 402
+      },
+      {
+        "שכבה": "הכנסה paid (ש״ח)",
+        "ערך ייחוס": "97210.10",
+        "בפועל": "97210.10"
+      },
+      {
+        "שכבה": "מוצרים ב-mart",
+        "ערך ייחוס": 8,
+        "בפועל": 8
+      }
+    ],
+    "ספירת ביקורות אחרי כל כלל": [
+      {
+        "שלב": "במקור",
+        "ערך ייחוס": 310,
+        "SQL על raw": 310,
+        "Python על reviews.json": 310
+      },
+      {
+        "שלב": "אחרי דירוג 1..5",
+        "ערך ייחוס": 304,
+        "SQL על raw": 304,
+        "Python על reviews.json": 304
+      },
+      {
+        "שלב": "אחרי טקסט לא ריק",
+        "ערך ייחוס": 298,
+        "SQL על raw": 298,
+        "Python על reviews.json": 298
+      },
+      {
+        "שלב": "אחרי כפילויות",
+        "ערך ייחוס": 289,
+        "SQL על raw": 289,
+        "Python על reviews.json": 289
+      }
+    ],
+    "מדדי מוצר (marts.mart_product_reviews)": [
+      {
+        "product_id": 1,
+        "product_name": "אוזניות אלחוטיות",
+        "category": "אלקטרוניקה",
+        "review_count": 29,
+        "avg_rating": 3.69,
+        "negative_reviews": 6,
+        "paid_orders": 44,
+        "revenue": "19544.00"
+      },
+      {
+        "product_id": 2,
+        "product_name": "מקלדת מכנית",
+        "category": "אלקטרוניקה",
+        "review_count": 36,
+        "avg_rating": 3.78,
+        "negative_reviews": 6,
+        "paid_orders": 51,
+        "revenue": "26622.00"
+      },
+      {
+        "product_id": 3,
+        "product_name": "בקבוק מים תרמי",
+        "category": "בית",
+        "review_count": 39,
+        "avg_rating": 3.95,
+        "negative_reviews": 7,
+        "paid_orders": 42,
+        "revenue": "5214.20"
+      },
+      {
+        "product_id": 4,
+        "product_name": "תיק גב למחשב",
+        "category": "אביזרים",
+        "review_count": 33,
+        "avg_rating": 3.7,
+        "negative_reviews": 7,
+        "paid_orders": 54,
+        "revenue": "16717.00"
+      },
+      {
+        "product_id": 5,
+        "product_name": "מטען מהיר USB-C",
+        "category": "אלקטרוניקה",
+        "review_count": 42,
+        "avg_rating": 3.52,
+        "negative_reviews": 8,
+        "paid_orders": 56,
+        "revenue": "8925.00"
+      },
+      {
+        "product_id": 6,
+        "product_name": "ספל קרמיקה",
+        "category": "בית",
+        "review_count": 41,
+        "avg_rating": 3.71,
+        "negative_reviews": 9,
+        "paid_orders": 56,
+        "revenue": "3542.90"
+      },
+      {
+        "product_id": 7,
+        "product_name": "עכבר ארגונומי",
+        "category": "אלקטרוניקה",
+        "review_count": 32,
+        "avg_rating": 3.81,
+        "negative_reviews": 6,
+        "paid_orders": 47,
+        "revenue": "12338.00"
+      },
+      {
+        "product_id": 8,
+        "product_name": "מעמד לטלפון",
+        "category": "אביזרים",
+        "review_count": 37,
+        "avg_rating": 3.38,
+        "negative_reviews": 7,
+        "paid_orders": 52,
+        "revenue": "4307.00"
+      }
+    ],
+    "חיבור ישיר של הזמנות לביקורות (שגוי) מול החישוב הנכון": [
+      {
+        "חישוב": "נכון: סיכום נפרד לפי מוצר ואז join (ה-mart)",
+        "שורות": 402,
+        "הכנסה (ש״ח)": "97210.10"
+      },
+      {
+        "חישוב": "שגוי: fct_orders paid join stg_reviews לפי product_id",
+        "שורות": 14608,
+        "הכנסה (ש״ח)": "3354466.70"
+      },
+      {
+        "חישוב": "שגוי: fct_orders paid join stg_reviews לפי order_id",
+        "שורות": 205,
+        "הכנסה (ש״ח)": "51617.10"
+      }
+    ],
+    "הרצה חוזרת של אותו מקור": [
+      {
+        "ריצה": "ראשונה",
+        "dlt orders rows written": 600,
+        "raw.orders": 600,
+        "מזהי order_id ייחודיים": 600,
+        "raw.reviews": 310,
+        "stg_reviews": 289,
+        "fct_orders": 549
+      },
+      {
+        "ריצה": "חוזרת 1",
+        "dlt orders rows written": 0,
+        "raw.orders": 600,
+        "מזהי order_id ייחודיים": 600,
+        "raw.reviews": 310,
+        "stg_reviews": 289,
+        "fct_orders": 549
+      },
+      {
+        "ריצה": "חוזרת 2",
+        "dlt orders rows written": 0,
+        "raw.orders": 600,
+        "מזהי order_id ייחודיים": 600,
+        "raw.reviews": 310,
+        "stg_reviews": 289,
+        "fct_orders": 549
+      }
+    ]
+  },
+  "notes": [
+    "בדיקות דמה: ה-mart השגוי נכתב רק בעותק הזמני ושוחזר מיד; ה-mart האמיתי ב-etl/ לא שונה."
+  ],
+  "passed": true
+}

@@ -1,0 +1,136 @@
+{
+  "title": "B7 - התראת ביקורות שליליות",
+  "input": "generate_review_fixture() (5 ביקורות ייחודיות וניסיון חוזר אחד; מוצר 5: דירוגים 1,2,1,1 בחלון הראשון) + מסירה מותאמת נוספת (review-extra, מוצר 5, דירוג 2, שנייה 20) ו-teaching_fixture()",
+  "settings": {
+    "window_seconds": 60,
+    "grace_seconds": 10,
+    "out_of_order_seconds": 0,
+    "alert_threshold": 3
+  },
+  "results": {},
+  "checks": [
+    {
+      "check": "alerts stay 0 while the window holds 1 and 2 negative reviews",
+      "pass": true
+    },
+    {
+      "check": "third negative review (review-3) creates exactly one alert (counter 3)",
+      "pass": true
+    },
+    {
+      "check": "fourth negative review (review-4): counter 4, still one alert",
+      "pass": true
+    },
+    {
+      "check": "extra custom negative review in the same window: counter 5, still one alert",
+      "pass": true
+    },
+    {
+      "check": "the producer retry of review-1 (offset 2) is a duplicate and does not raise the counter",
+      "pass": true
+    },
+    {
+      "check": "exactly one alert row: product 5, window 10:00, trigger review-3, count at trigger 3",
+      "pass": true
+    },
+    {
+      "check": "window counter ends at 5 reviews / 5 negative (alert row keeps the count at trigger time)",
+      "pass": true
+    },
+    {
+      "check": "product 3 (one 5-star review in the next window) has no alert",
+      "pass": true
+    },
+    {
+      "check": "teaching_fixture(): one alert for product 5 (4 negative reviews in window 10:00, review-3 triggered it)",
+      "pass": true
+    }
+  ],
+  "tables": {
+    "מונה השלילות והתראות אחרי כל מסירה": [
+      {
+        "offset": 0,
+        "event_id": "review-1",
+        "rating": 1,
+        "status": "accepted",
+        "product5_negative_in_window0": 1,
+        "alerts": 0
+      },
+      {
+        "offset": 1,
+        "event_id": "review-2",
+        "rating": 2,
+        "status": "accepted",
+        "product5_negative_in_window0": 2,
+        "alerts": 0
+      },
+      {
+        "offset": 2,
+        "event_id": "review-1",
+        "rating": 1,
+        "status": "duplicate",
+        "product5_negative_in_window0": 2,
+        "alerts": 0
+      },
+      {
+        "offset": 3,
+        "event_id": "review-3",
+        "rating": 1,
+        "status": "accepted",
+        "product5_negative_in_window0": 3,
+        "alerts": 1
+      },
+      {
+        "offset": 4,
+        "event_id": "review-4",
+        "rating": 1,
+        "status": "accepted",
+        "product5_negative_in_window0": 4,
+        "alerts": 1
+      },
+      {
+        "offset": 5,
+        "event_id": "review-5",
+        "rating": 5,
+        "status": "accepted",
+        "product5_negative_in_window0": 4,
+        "alerts": 1
+      },
+      {
+        "offset": 6,
+        "event_id": "review-extra",
+        "rating": 2,
+        "status": "accepted",
+        "product5_negative_in_window0": 5,
+        "alerts": 1
+      }
+    ],
+    "review_alerts": [
+      {
+        "product_id": 5,
+        "window_start": "2026-11-01T10:00:00.000+00:00",
+        "negative_reviews": 3,
+        "trigger_event_id": "review-3",
+        "emitted_at_watermark": "2026-11-01T10:00:15.000+00:00"
+      }
+    ],
+    "review_windows (after finalize_demo)": [
+      {
+        "window_start": "2026-11-01T10:00:00.000+00:00",
+        "product_id": 5,
+        "reviews": 5,
+        "negative_reviews": 5,
+        "closure_reason": "demo_end_of_input"
+      },
+      {
+        "window_start": "2026-11-01T10:01:00.000+00:00",
+        "product_id": 3,
+        "reviews": 1,
+        "negative_reviews": 0,
+        "closure_reason": "demo_end_of_input"
+      }
+    ]
+  },
+  "notes": [],
+  "passed": true
+}

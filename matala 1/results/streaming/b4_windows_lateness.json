@@ -1,0 +1,179 @@
+{
+  "title": "B4 - חלונות, איחור, dead letters ודוח התאמה",
+  "input": "teaching_fixture() (17 מסירות) לחישוב ידני ודוח התאמה; שני קלטים קטנים מותאמים (3 הזמנות לכל אחד) למקרי גבול, מסד חדש לכל בדיקה",
+  "settings": {
+    "window_seconds": 60,
+    "grace_seconds": 10,
+    "out_of_order_seconds": 0,
+    "alert_threshold": 3
+  },
+  "results": {
+    "accepted / late / total cents": "12200 / 1300 / 13500",
+    "accepted / late / total ILS": "₪122.00 / ₪13.00 / ₪135.00",
+    "boundary a: open windows {start s: (orders, cents)}": {
+      "0.0": [
+        1,
+        1000
+      ],
+      "60.0": [
+        1,
+        1000
+      ]
+    }
+  },
+  "checks": [
+    {
+      "check": "revenue windows: engine rows == hand computation (4 windows, orders, cents, reason, emission watermark)",
+      "pass": true
+    },
+    {
+      "check": "review windows: engine rows == hand computation",
+      "pass": true
+    },
+    {
+      "check": "window 3 stayed open until finalize_demo (1 open order window before it)",
+      "pass": true
+    },
+    {
+      "check": "late_events: rows == hand computation (order-late @offset 9, order-boundary @offset 15)",
+      "pass": true
+    },
+    {
+      "check": "dead_letters: exactly one row, offset 11, reason mentions amount_cents, payload keeps the input",
+      "pass": true
+    },
+    {
+      "check": "checkpoint advanced past the invalid event: offset 11 -> status invalid, checkpoint 11; offset 12 processed next",
+      "pass": true
+    },
+    {
+      "check": "accepted == 12200 cents (122.00 ILS), 7 orders",
+      "pass": true
+    },
+    {
+      "check": "late == 1300 cents (13.00 ILS), 2 orders",
+      "pass": true
+    },
+    {
+      "check": "accepted + late == batch_truth: 13500 cents (135.00 ILS), 9 orders",
+      "pass": true
+    },
+    {
+      "check": "duplicates == 2 (offsets 5 and 14), invalid == 1",
+      "pass": true
+    },
+    {
+      "check": "event at 59.999 s -> window [0,60); event exactly at 60.000 s -> window [60,120) (start inclusive, end exclusive)",
+      "pass": true
+    },
+    {
+      "check": "watermark == window_end + grace (70.000 s) closes window 0; a later order for that window is late",
+      "pass": true
+    },
+    {
+      "check": "watermark 1 ms earlier (69.999 s) does NOT close window 0; a later order for that window is accepted",
+      "pass": true
+    }
+  ],
+  "tables": {
+    "חלונות הכנסה: חישוב ידני מול המנוע": [
+      {
+        "window": "10:00:00",
+        "hand": "2 orders, 2500 cents, watermark@wm+75s",
+        "engine": "2 orders, 2500 cents, watermark@wm+75.0s",
+        "equal": true
+      },
+      {
+        "window": "10:01:00",
+        "hand": "2 orders, 5000 cents, watermark@wm+135s",
+        "engine": "2 orders, 5000 cents, watermark@wm+135.0s",
+        "equal": true
+      },
+      {
+        "window": "10:02:00",
+        "hand": "2 orders, 3500 cents, watermark@wm+195s",
+        "engine": "2 orders, 3500 cents, watermark@wm+195.0s",
+        "equal": true
+      },
+      {
+        "window": "10:03:00",
+        "hand": "1 orders, 1200 cents, demo_end_of_input@wm+195s",
+        "engine": "1 orders, 1200 cents, demo_end_of_input@wm+195.0s",
+        "equal": true
+      }
+    ],
+    "late_events": [
+      {
+        "event_id": "order-late",
+        "source_offset": 9,
+        "window_start": "2026-11-01T10:00:00.000+00:00",
+        "watermark_at_arrival": "2026-11-01T10:01:15.000+00:00",
+        "amount_cents": 500,
+        "reason": "watermark >= window_end + grace"
+      },
+      {
+        "event_id": "order-boundary",
+        "source_offset": 15,
+        "window_start": "2026-11-01T10:01:00.000+00:00",
+        "watermark_at_arrival": "2026-11-01T10:02:15.000+00:00",
+        "amount_cents": 800,
+        "reason": "watermark >= window_end + grace"
+      }
+    ],
+    "dead_letters": [
+      {
+        "source_offset": 11,
+        "reason": "amount_cents must be an integer >= 0",
+        "payload": "{\"amount_cents\": 19.9, \"event_id\": \"bad-money\", \"event_time\": \"2026-11-01T10:02:10+00:00\", \"kind\": \"order\", \"product_id\": 5}"
+      }
+    ],
+    "דוח התאמה (בתוך נתוני הזרם)": [
+      {
+        "item": "accepted (stream, windows)",
+        "orders": 7,
+        "cents": 12200,
+        "ILS": "₪122.00"
+      },
+      {
+        "item": "late_events (stream, side output)",
+        "orders": 2,
+        "cents": 1300,
+        "ILS": "₪13.00"
+      },
+      {
+        "item": "accepted + late",
+        "orders": 9,
+        "cents": 13500,
+        "ILS": "₪135.00"
+      },
+      {
+        "item": "batch_truth (valid unique events, same input)",
+        "orders": 9,
+        "cents": 13500,
+        "ILS": "₪135.00"
+      }
+    ],
+    "גבול סגירה: watermark == end+grace (70.000 s)": [
+      {
+        "watermark_s": 70.0,
+        "window 0 closed": true,
+        "closed_windows returned": 1,
+        "probe order at 30 s": "late",
+        "emitted_at_watermark_s": 70.0
+      }
+    ],
+    "גבול סגירה: 1 ms earlier (69.999 s)": [
+      {
+        "watermark_s": 69.999,
+        "window 0 closed": false,
+        "closed_windows returned": 0,
+        "probe order at 30 s": "accepted",
+        "emitted_at_watermark_s": null
+      }
+    ]
+  },
+  "notes": [
+    "דוח ההתאמה הוא שוויון בתוך נתוני הזרם בלבד (מתקבל + מאוחר = חישוב מלא של אותן הזמנות תקינות וייחודיות). אין כאן חיבור להכנסות ההיסטוריות של ה-Batch, שהן הזמנות paid בשקלים ממקור אחר."
+  ],
+  "passed": true
+}

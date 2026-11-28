@@ -1,0 +1,18 @@
+DB: C:\Users\tomma\AppData\Local\Temp\tmpj5v08yx3\microbatch.sqlite
+mode=microbatch  queue_maxsize=8  interval=0.2s
+t=  1.0s  produced=4    consumed=4    queue=0/8  checkpoint=3    watermark=10:00:06  orders=4   revenue=₪487.80  reviews=0 (neg 0)  alerts=0 late=0  windows open/closed=1/0
+t=  2.0s  produced=10   consumed=10   queue=0/8  checkpoint=9    watermark=10:00:18  orders=10  revenue=₪1,673.60  reviews=0 (neg 0)  alerts=0 late=0  windows open/closed=1/0
+t=  3.0s  produced=14   consumed=14   queue=0/8  checkpoint=13   watermark=10:00:26  orders=14  revenue=₪2,161.40  reviews=0 (neg 0)  alerts=0 late=0  windows open/closed=1/0
+t=  4.0s  produced=18   consumed=18   queue=0/8  checkpoint=17   watermark=10:00:34  orders=18  revenue=₪2,769.20  reviews=0 (neg 0)  alerts=0 late=0  windows open/closed=1/0
+t=  5.0s  produced=24   consumed=24   queue=0/8  checkpoint=23   watermark=10:00:46  orders=24  revenue=₪3,835.00  reviews=0 (neg 0)  alerts=0 late=0  windows open/closed=1/0
+t=  6.0s  produced=28   consumed=28   queue=0/8  checkpoint=27   watermark=10:00:54  orders=28  revenue=₪4,442.80  reviews=0 (neg 0)  alerts=0 late=0  windows open/closed=1/0
+t=  7.0s  produced=34   consumed=34   queue=0/8  checkpoint=33   watermark=10:01:06  orders=34  revenue=₪5,508.60  reviews=0 (neg 0)  alerts=0 late=0  windows open/closed=2/0
+t=  8.0s  produced=38   consumed=38   queue=0/8  checkpoint=37   watermark=10:01:14  orders=38  revenue=₪6,116.40  reviews=0 (neg 0)  alerts=0 late=0  windows open/closed=1/1
+
+stopped (windows left open on purpose - idleness is not end of input)
+checkpoint=37 | watermark=2026-11-01T10:01:14.000+00:00 | finalized=False
+received=38 | accepted=38 | duplicates=0 | late=0 | invalid=0
+orders=38 | revenue=₪6,116.40 (611640 cents)
+reviews=0 | negative reviews=0 | alerts=0
+open order windows=1 | emitted order windows=1
+late side output: 0 orders, ₪0.00; 0 reviews

@@ -1,0 +1,150 @@
+{
+  "title": "ניסוי קלט מותאם: עדכון הזמנה, הזמנה חדשה והסרת ביקורות",
+  "input": "עותק זמני של etl/data/raw לאחר טעינה ראשונה ושתי הרצות חוזרות; הקלט שונה כמתואר בהגדרות",
+  "settings": {
+    "orders.csv": "סכום של הזמנה paid אחת שונה ל-1000.00 עם updated_at חדש + הזמנה חדשה 1601 (מוצר 5, paid, 250.00)",
+    "reviews.json": "שלב 1: הסרת ביקורת תקינה אחת; שלב 2: הסרת כל ביקורות מוצר 8"
+  },
+  "results": {
+    "dlt orders rows written": 2,
+    "raw.orders order 1003 (amount, updated_at)": [
+      "1000.00",
+      "2026-12-01T00:00:00"
+    ],
+    "raw.reviews after removing one review": 309
+  },
+  "checks": [
+    {
+      "check": "הסמן החדש מאוחר מכל updated_at במקור",
+      "pass": true
+    },
+    {
+      "check": "dlt exit 0",
+      "pass": true
+    },
+    {
+      "check": "dbt build exit 0",
+      "pass": true
+    },
+    {
+      "check": "dlt כתב בדיוק 2 שורות (עדכון + הוספה)",
+      "pass": true
+    },
+    {
+      "check": "raw.orders = 601",
+      "pass": true
+    },
+    {
+      "check": "אין order_id כפול",
+      "pass": true
+    },
+    {
+      "check": "הזמנה 1003 עודכנה בשורה אחת: amount = 1000.00",
+      "pass": true
+    },
+    {
+      "check": "שאר ההזמנות לא השתנו",
+      "pass": true
+    },
+    {
+      "check": "fct_orders = 550",
+      "pass": true
+    },
+    {
+      "check": "הזמנות paid = 403",
+      "pass": true
+    },
+    {
+      "check": "הכנסת paid = 98401.10",
+      "pass": true
+    },
+    {
+      "check": "הכנסה לפי מוצר ב-mart זזה בדיוק בדלתא הצפויה, ו-paid_orders של מוצר 5 עלה ב-1",
+      "pass": true
+    },
+    {
+      "check": "sum(mart revenue) = sum(fct_orders paid) אחרי השינוי",
+      "pass": true
+    },
+    {
+      "check": "dlt reviews exit 0",
+      "pass": true
+    },
+    {
+      "check": "dbt build exit 0",
+      "pass": true
+    },
+    {
+      "check": "raw.reviews = 309 (replace: הביקורת שהוסרה נעלמה מהיעד)",
+      "pass": true
+    },
+    {
+      "check": "אין עוד שורה של review_id 1 ב-raw.reviews",
+      "pass": true
+    },
+    {
+      "check": "stg_reviews = 288 ומזהים = חישוב Python",
+      "pass": true
+    },
+    {
+      "check": "review_count של מוצר 7 ירד ב-1",
+      "pass": true
+    },
+    {
+      "check": "dlt reviews exit 0",
+      "pass": true
+    },
+    {
+      "check": "dbt build exit 0",
+      "pass": true
+    },
+    {
+      "check": "raw.reviews = 266",
+      "pass": true
+    },
+    {
+      "check": "stg_reviews = חישוב Python",
+      "pass": true
+    },
+    {
+      "check": "מוצר 8: review_count = 0",
+      "pass": true
+    },
+    {
+      "check": "מוצר 8: avg_rating = NULL (לא 0)",
+      "pass": true
+    },
+    {
+      "check": "מוצר 8: negative_reviews = 0",
+      "pass": true
+    },
+    {
+      "check": "מוצר 8: paid_orders והכנסה ללא שינוי",
+      "pass": true
+    },
+    {
+      "check": "ה-mart עדיין מכיל 8 מוצרים ייחודיים",
+      "pass": true
+    }
+  ],
+  "tables": {
+    "שורת מוצר 8 ב-mart אחרי הסרת כל ביקורותיו": [
+      {
+        "product_id": 8,
+        "product_name": "מעמד לטלפון",
+        "category": "אביזרים",
+        "review_count": 0,
+        "avg_rating": null,
+        "negative_reviews": 0,
+        "paid_orders": 52,
+        "revenue": "5248.00"
+      }
+    ]
+  },
+  "notes": [
+    "ציפייה לשלב ההזמנות: הזמנה 1003 (מוצר 8) מתעדכנת מ-59.00 ל-1000.00; הזמנה 1601 חדשה. merge מעדכן בדיוק שורה אחת ומוסיף שורה אחת (dlt כותב 2 שורות), raw.orders = 601 ללא order_id כפול, fct_orders = 550, הכנסת paid = 97210.10 - 59.00 + 1000.00 + 250.00.",
+    "ציפייה לשלב הביקורות הראשון: הסרת ביקורת 1 (מוצר 7, דירוג 4) מהקובץ. replace מחליף את הטבלה: raw.reviews = 309, stg_reviews = 288, review_count של המוצר יורד ב-1.",
+    "ציפייה לשלב הביקורות השני: הסרת כל הביקורות של מוצר 8. raw.reviews = 266; במוצר 8: review_count = 0, avg_rating = NULL, negative_reviews = 0, והמוצר נשאר ב-mart (8 שורות) עם אותם paid_orders והכנסה כמו קודם."
+  ],
+  "passed": true
+}

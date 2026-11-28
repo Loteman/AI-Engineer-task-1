@@ -1,0 +1,4 @@
+Pipeline shop_il_reviews load step finished in 0.59 seconds
+1 load package(s) were loaded to destination duckdb and into dataset raw
+The duckdb destination used duckdb:///C:\Users\tomma\Desktop\Colman\matala 1\etl\warehouse.duckdb location to store data
+Load package 1795880764.3908877 is LOADED and contains no failed jobs
