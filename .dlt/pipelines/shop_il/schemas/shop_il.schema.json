@@ -1,0 +1,459 @@
+{
+  "version": 2,
+  "version_hash": "RMLsBuA7dtobAgUkRWL4yL1J27G8g/zQU/QHTDQatmQ=",
+  "engine_version": 11,
+  "name": "shop_il",
+  "tables": {
+    "_dlt_version": {
+      "name": "_dlt_version",
+      "columns": {
+        "version": {
+          "name": "version",
+          "data_type": "bigint",
+          "nullable": false,
+          "description": "Numeric version of the schema, incremented on each schema change"
+        },
+        "engine_version": {
+          "name": "engine_version",
+          "data_type": "bigint",
+          "nullable": false,
+          "description": "Version of the dlt schema engine that created this schema"
+        },
+        "inserted_at": {
+          "name": "inserted_at",
+          "data_type": "timestamp",
+          "nullable": false,
+          "description": "Timestamp when this schema version was stored"
+        },
+        "schema_name": {
+          "name": "schema_name",
+          "data_type": "text",
+          "nullable": false,
+          "description": "Name of the schema"
+        },
+        "version_hash": {
+          "name": "version_hash",
+          "data_type": "text",
+          "nullable": false,
+          "description": "Unique hash of the schema content, used to detect changes"
+        },
+        "schema": {
+          "name": "schema",
+          "data_type": "text",
+          "nullable": false,
+          "description": "JSON representation of the complete schema definition"
+        }
+      },
+      "write_disposition": "skip",
+      "resource": "_dlt_version",
+      "description": "Created by DLT. Tracks schema updates"
+    },
+    "_dlt_loads": {
+      "name": "_dlt_loads",
+      "columns": {
+        "load_id": {
+          "name": "load_id",
+          "data_type": "text",
+          "nullable": false,
+          "precision": 64,
+          "description": "Unique identifier of the load operation"
+        },
+        "schema_name": {
+          "name": "schema_name",
+          "data_type": "text",
+          "nullable": true,
+          "description": "Name of the schema associated with this load"
+        },
+        "status": {
+          "name": "status",
+          "data_type": "bigint",
+          "nullable": false,
+          "description": "Status of the load operation (0 = success)"
+        },
+        "inserted_at": {
+          "name": "inserted_at",
+          "data_type": "timestamp",
+          "nullable": false,
+          "description": "Timestamp when the load was completed"
+        },
+        "schema_version_hash": {
+          "name": "schema_version_hash",
+          "data_type": "text",
+          "nullable": true,
+          "description": "Hash of the schema version used during this load"
+        }
+      },
+      "write_disposition": "skip",
+      "resource": "_dlt_loads",
+      "description": "Created by DLT. Tracks completed loads"
+    },
+    "customers": {
+      "columns": {
+        "signup_date": {
+          "data_type": "text",
+          "name": "signup_date"
+        },
+        "updated_at": {
+          "data_type": "text",
+          "name": "updated_at"
+        },
+        "customer_id": {
+          "name": "customer_id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "full_name": {
+          "name": "full_name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "email": {
+          "name": "email",
+          "data_type": "text",
+          "nullable": true
+        },
+        "city": {
+          "name": "city",
+          "data_type": "text",
+          "nullable": true
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "write_disposition": "replace",
+      "name": "customers",
+      "resource": "customers",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "products": {
+      "columns": {
+        "product_id": {
+          "name": "product_id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "product_name": {
+          "name": "product_name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "category": {
+          "name": "category",
+          "data_type": "text",
+          "nullable": true
+        },
+        "list_price": {
+          "name": "list_price",
+          "data_type": "text",
+          "nullable": true
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "write_disposition": "replace",
+      "name": "products",
+      "resource": "products",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "orders": {
+      "columns": {
+        "order_date": {
+          "data_type": "text",
+          "name": "order_date"
+        },
+        "amount": {
+          "data_type": "text",
+          "name": "amount"
+        },
+        "updated_at": {
+          "data_type": "text",
+          "name": "updated_at",
+          "incremental": true
+        },
+        "order_id": {
+          "name": "order_id",
+          "nullable": false,
+          "primary_key": true,
+          "data_type": "text"
+        },
+        "customer_id": {
+          "name": "customer_id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "product_id": {
+          "name": "product_id",
+          "data_type": "text",
+          "nullable": true
+        },
+        "quantity": {
+          "name": "quantity",
+          "data_type": "text",
+          "nullable": true
+        },
+        "status": {
+          "name": "status",
+          "data_type": "text",
+          "nullable": true
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "write_disposition": "merge",
+      "name": "orders",
+      "resource": "orders",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "github_issues": {
+      "columns": {
+        "id": {
+          "name": "id",
+          "nullable": false,
+          "primary_key": true,
+          "data_type": "bigint"
+        },
+        "number": {
+          "name": "number",
+          "data_type": "bigint",
+          "nullable": true
+        },
+        "title": {
+          "name": "title",
+          "data_type": "text",
+          "nullable": true
+        },
+        "state": {
+          "name": "state",
+          "data_type": "text",
+          "nullable": true
+        },
+        "comments": {
+          "name": "comments",
+          "data_type": "bigint",
+          "nullable": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "data_type": "timestamp",
+          "nullable": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "data_type": "timestamp",
+          "nullable": true
+        },
+        "user__login": {
+          "name": "user__login",
+          "data_type": "text",
+          "nullable": true
+        },
+        "user__id": {
+          "name": "user__id",
+          "data_type": "bigint",
+          "nullable": true
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "write_disposition": "merge",
+      "name": "github_issues",
+      "resource": "github_issues",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "_dlt_pipeline_state": {
+      "columns": {
+        "version": {
+          "name": "version",
+          "data_type": "bigint",
+          "nullable": false,
+          "description": "Numeric version of the pipeline state"
+        },
+        "engine_version": {
+          "name": "engine_version",
+          "data_type": "bigint",
+          "nullable": false,
+          "description": "Version of the dlt state engine"
+        },
+        "pipeline_name": {
+          "name": "pipeline_name",
+          "data_type": "text",
+          "nullable": false,
+          "description": "Name of the pipeline this state belongs to"
+        },
+        "state": {
+          "name": "state",
+          "data_type": "text",
+          "nullable": false,
+          "description": "Compressed JSON representation of the pipeline state"
+        },
+        "created_at": {
+          "name": "created_at",
+          "data_type": "timestamp",
+          "nullable": false,
+          "description": "Timestamp when this state was created"
+        },
+        "version_hash": {
+          "name": "version_hash",
+          "data_type": "text",
+          "nullable": true,
+          "description": "Hash of the state content, used to detect changes"
+        },
+        "_dlt_load_id": {
+          "name": "_dlt_load_id",
+          "data_type": "text",
+          "nullable": false,
+          "precision": 64,
+          "description": "Load identifier linking this row to its load operation"
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "write_disposition": "append",
+      "file_format": "preferred",
+      "name": "_dlt_pipeline_state",
+      "resource": "_dlt_pipeline_state",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    },
+    "github_issues__labels": {
+      "name": "github_issues__labels",
+      "columns": {
+        "name": {
+          "name": "name",
+          "data_type": "text",
+          "nullable": true
+        },
+        "_dlt_root_id": {
+          "name": "_dlt_root_id",
+          "data_type": "text",
+          "nullable": false,
+          "root_key": true
+        },
+        "_dlt_parent_id": {
+          "name": "_dlt_parent_id",
+          "data_type": "text",
+          "nullable": false,
+          "parent_key": true
+        },
+        "_dlt_list_idx": {
+          "name": "_dlt_list_idx",
+          "data_type": "bigint",
+          "nullable": false
+        },
+        "_dlt_id": {
+          "name": "_dlt_id",
+          "data_type": "text",
+          "nullable": false,
+          "unique": true,
+          "row_key": true
+        }
+      },
+      "parent": "github_issues",
+      "x-normalizer": {
+        "seen-data": true
+      }
+    }
+  },
+  "settings": {
+    "detections": [
+      "iso_timestamp"
+    ],
+    "default_hints": {
+      "not_null": [
+        "_dlt_id",
+        "_dlt_root_id",
+        "_dlt_parent_id",
+        "_dlt_list_idx",
+        "_dlt_load_id"
+      ],
+      "parent_key": [
+        "_dlt_parent_id"
+      ],
+      "root_key": [
+        "_dlt_root_id"
+      ],
+      "unique": [
+        "_dlt_id"
+      ],
+      "row_key": [
+        "_dlt_id"
+      ]
+    }
+  },
+  "normalizers": {
+    "names": "snake_case",
+    "json": {
+      "module": "dlt.common.normalizers.json.relational",
+      "config": {
+        "propagation": {
+          "tables": {
+            "orders": {
+              "_dlt_id": "_dlt_root_id"
+            },
+            "github_issues": {
+              "_dlt_id": "_dlt_root_id"
+            }
+          }
+        }
+      }
+    }
+  },
+  "previous_hashes": [
+    "smN2c2JbCMckPTB8+FU4oigo7JaGdp/jpVxpL94nQZY=",
+    "lVAcRUS3d7z/bdMIogJ8M/f5hgJIAhgpkXQ1zt2NVNw="
+  ]
+}
