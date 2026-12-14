@@ -1,0 +1,169 @@
+{
+  "exp1_load_clean": {
+    "raw_orders": 600,
+    "fct_orders": 549,
+    "paid_orders": 402,
+    "paid_revenue_ils": 97210.1,
+    "review_funnel": [
+      310,
+      304,
+      298,
+      289
+    ],
+    "mart_products": 8
+  },
+  "exp2_record_vs_batch": {
+    "live": {
+      "produced": 12,
+      "consumed": 12
+    },
+    "microbatch": {
+      "produced": 12,
+      "consumed": 12,
+      "batch_sizes": [
+        5,
+        5,
+        2
+      ],
+      "flush_counts": {
+        "max_size": 2,
+        "max_wait": 0,
+        "final_drain": 1
+      }
+    },
+    "canonical_equal": true
+  },
+  "exp3_sizes_and_drain": {
+    "fast_mode": {
+      "batch_sizes": [
+        5,
+        2
+      ],
+      "flush_counts": {
+        "max_size": 1,
+        "max_wait": 0,
+        "final_drain": 1
+      },
+      "consumed": 7
+    },
+    "slow_mode": {
+      "batch_sizes": [
+        1,
+        1,
+        1
+      ],
+      "flush_counts": {
+        "max_size": 0,
+        "max_wait": 3,
+        "final_drain": 0
+      },
+      "consumed": 3
+    }
+  },
+  "exp4_window_and_late": {
+    "revenue_windows": [
+      {
+        "window_start_ms": 1793527200000,
+        "window_end_ms": 1793527260000,
+        "orders": 2,
+        "revenue_cents": 2500,
+        "emitted_at_watermark_ms": 1793527275000,
+        "closure_reason": "watermark",
+        "window_start": "2026-11-01T10:00:00.000+00:00",
+        "window_end": "2026-11-01T10:01:00.000+00:00",
+        "emitted_at_watermark": "2026-11-01T10:01:15.000+00:00"
+      },
+      {
+        "window_start_ms": 1793527260000,
+        "window_end_ms": 1793527320000,
+        "orders": 2,
+        "revenue_cents": 5000,
+        "emitted_at_watermark_ms": 1793527335000,
+        "closure_reason": "watermark",
+        "window_start": "2026-11-01T10:01:00.000+00:00",
+        "window_end": "2026-11-01T10:02:00.000+00:00",
+        "emitted_at_watermark": "2026-11-01T10:02:15.000+00:00"
+      },
+      {
+        "window_start_ms": 1793527320000,
+        "window_end_ms": 1793527380000,
+        "orders": 2,
+        "revenue_cents": 3500,
+        "emitted_at_watermark_ms": 1793527395000,
+        "closure_reason": "watermark",
+        "window_start": "2026-11-01T10:02:00.000+00:00",
+        "window_end": "2026-11-01T10:03:00.000+00:00",
+        "emitted_at_watermark": "2026-11-01T10:03:15.000+00:00"
+      },
+      {
+        "window_start_ms": 1793527380000,
+        "window_end_ms": 1793527440000,
+        "orders": 1,
+        "revenue_cents": 1200,
+        "emitted_at_watermark_ms": 1793527395000,
+        "closure_reason": "demo_end_of_input",
+        "window_start": "2026-11-01T10:03:00.000+00:00",
+        "window_end": "2026-11-01T10:04:00.000+00:00",
+        "emitted_at_watermark": "2026-11-01T10:03:15.000+00:00"
+      }
+    ],
+    "late_events_count": 2,
+    "accepted_ils": "₪122.00",
+    "late_ils": "₪13.00",
+    "batch_truth_ils": "₪135.00"
+  },
+  "exp5_grace_policy": {
+    "batch_truth_ils": "₪61,241.70",
+    "scenarios": [
+      {
+        "grace_seconds": 0,
+        "accepted_orders": 279,
+        "accepted_ils": "₪56,916.90",
+        "late_orders": 21,
+        "late_ils": "₪4,324.80"
+      },
+      {
+        "grace_seconds": 10,
+        "accepted_orders": 286,
+        "accepted_ils": "₪57,954.30",
+        "late_orders": 14,
+        "late_ils": "₪3,287.40"
+      },
+      {
+        "grace_seconds": 120,
+        "accepted_orders": 300,
+        "accepted_ils": "₪61,241.70",
+        "late_orders": 0,
+        "late_ils": "₪0.00"
+      }
+    ]
+  },
+  "exp6_duplicates_replay": {
+    "first": "accepted",
+    "duplicate_new_offset": "duplicate",
+    "replay_reopened": "replayed",
+    "orders": 1,
+    "revenue_cents": 2000
+  },
+  "exp7_actor_critic_repair": {
+    "existing_data_status": "approved",
+    "followup_status": "approved",
+    "missing_data_status": "approved",
+    "repair_flow_note": "טיוטה ראשונה פגומה (מדומה) -> דחייה ע\"י מעריך אמיתי -> תיקון ואישור ע\"י יוצר ומעריך אמיתיים",
+    "repair_attempts": 2,
+    "repair_final_status": "approved",
+    "repair_first_feedback": "ההכנסות ב-Batch הן 97,210.1 ש\"ח, ולא 999,999 ש\"ח. בנוסף, יש ערבוב בין נתוני Batch ל-Streaming, דבר שאסור."
+  },
+  "exp8_update_during_query": {
+    "snapshot_before": {
+      "id": "snap-c754cc3c",
+      "open_cents": 1500,
+      "status": "approved"
+    },
+    "snapshot_after": {
+      "id": "snap-00dd398f",
+      "open_cents": 4000,
+      "status": "approved"
+    }
+  }
+}
